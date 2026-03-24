@@ -1,7 +1,8 @@
 import React from 'react';
 
-export function BookCard({ book }) {
+export function BookCard({ book, onStatusChange, onToggleFavorite }) {
   const { 
+    id,
     title, 
     author, 
     cover, 
@@ -14,11 +15,18 @@ export function BookCard({ book }) {
     currentPage, 
     totalPages, 
     description, 
-    note 
+    note,
+    isFavorite
   } = book;
   
+  const getActionText = () => {
+    if (status === 'want-to-read') return "Почати читати";
+    if (status === 'reading') return "Завершити читання";
+    return "Читати знову";
+  };
+
   return (
-    <div className="book-card">
+    <div className={`book-card card--${status}`}>
       <div className="book-main-info">
         <img src={cover} alt={title} className="book-cover-img" />
 
@@ -27,34 +35,62 @@ export function BookCard({ book }) {
             <h3 className="title-text">{title}</h3>
             <p className="author-text">{author}, {year} р.</p>
             <span className="genre-badge">{genre}</span>
-          </div>
-          
-          <div className="book-rating-container">
-            {/* Статичний напис статусу прямо з даних */}
-            <span className={`status-tag tag-${status}`}>
-              {statusLabel}
-            </span>
+            
+            <div className="book-rating-inline">
+              <div className="rating-wrapper">
+                <span className="star-symbol">★</span>
+                <span className="rating-value">{rating}</span>
+              </div>
 
-            <span className="star-symbol">★</span>
-            <span className="rating-value">{rating}</span>
+              {/* Для улюблених */}
+              <button 
+                className={`btn-favorite-inline ${isFavorite ? 'active' : ''}`}
+                onClick={() => onToggleFavorite(id)}
+                aria-label={isFavorite ? 'Прибрати з улюблених' : 'Додати до улюблених'}
+              >
+                {isFavorite ? '❤️' : '♡'} 
+              </button>
+            </div>
           </div>
         </div>
       </div>
+          
+      <div className="status-action-row">
+         <div className="current-status">
+            <span className="status-dot"></span>
+            <span className="status-text">{statusLabel}</span>
+          </div>
+            
+          <button 
+            className="btn-action-link" 
+            onClick={() => onStatusChange(id)}
+          >
+            {getActionText()} →
+          </button>
+        </div>
+
 
       <p className="book-description">
         {description || "Опис книги відсутній."}
       </p>
 
-      {/* Прогрес читання відображається лише для статусу 'reading' */}
-      {status === 'reading' && (
+      {/* Прогрес показуємо для тих, хто читає або вже прочитав */}
+      {(status === 'reading' || status === 'read') && (
         <div className="reading-progress">
           <div className="progress-labels">
             <span>Прогрес</span>
             <span>{progress}%</span>
           </div>
           <div className="progress-track">
-            <div className="progress-fill" style={{ width: `${progress}%` }}></div>
+            <div 
+              className="progress-fill" 
+              style={{ width: `${progress}%` }}
+            ></div>
           </div>
+          {/* Додамо інформацію про сторінки*/}
+          <p className="pages-info">
+            {currentPage} з {totalPages} стор.
+          </p>
         </div>
       )}
 

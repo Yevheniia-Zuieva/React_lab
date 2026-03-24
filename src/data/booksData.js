@@ -11,6 +11,7 @@ export const booksData = [
     currentPage: 210,
     totalPages: 288,
     rating: 4.8,
+    isFavorite: false,
     cover: "https://sapkowskibooks.com/cdn/shop/products/41JssMt9YyL_80974aab-7266-42f5-9981-437fe88153ed.jpg?v=1570704982",
     description: "Перша книга із циклу про відьмака Геральта з Рівії. Збірка оповідань, що знайомлять нас із героєм та його світом.",
     note: "Надзвичайно захопливий світ та цікаві персонажі."
@@ -27,6 +28,7 @@ export const booksData = [
     currentPage: 312,
     totalPages: 312,
     rating: 5.0,
+    isFavorite: false,
     cover: "https://m.media-amazon.com/images/I/715WdnBHqYL._UF1000,1000_QL80_.jpg",
     description: "Класичний роман про тоталітарне суспільство, де контроль над думками стає абсолютним.",
     note: "Моторошно актуальна класика."
@@ -43,6 +45,7 @@ export const booksData = [
     currentPage: 0,
     totalPages: 480,
     rating: 4.9,
+    isFavorite: true,
     cover: "https://upload.wikimedia.org/wikipedia/en/b/bb/Inferno-cover.jpg",
     description: "Захоплива пригода професора Роберта Ленгдона, заснована на сюжетах «Божественної комедії» Данте.",
   },
@@ -58,6 +61,7 @@ export const booksData = [
     currentPage: 640,
     totalPages: 640,
     rating: 5.0,
+    isFavorite: true,
     cover: "https://book24.ua/upload/iblock/3e0/3e00362c332ffb92c76522b1a135ec9f.png",
     description: "Фундаментальна збірка української поезії.",
     note: "Душа українського народу."
@@ -74,6 +78,7 @@ export const booksData = [
     currentPage: 96,
     totalPages: 96,
     rating: 4.9,
+    isFavorite: false,
     cover: "https://казка.укр/malenkij_princ/1.jpg",
     description: "Філософська казка про любов та дружбу."
   },
@@ -89,6 +94,7 @@ export const booksData = [
     currentPage: 210,
     totalPages: 288,
     rating: 4.7,
+    isFavorite: false,
     cover: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS30Rosc9nKmhinOApJEG56kR8Z-T3uUVYrBpffVBs44_W8ZE4OQIxe6z5MRveKWwRH6tdP5c6fAlZipOKJJUpE1oVWqHFjk3joMjalD0Ms&usqp=CAc",
     description: "Епічна сага про пустельну планету Арракіс.",
     note: "Дуже масштабний всесвіт."
@@ -105,6 +111,7 @@ export const booksData = [
     currentPage: 464,
     totalPages: 464,
     rating: 4.5,
+    isFavorite: true,
     cover: "https://upload.wikimedia.org/wikipedia/uk/7/72/Da_vinci_code.jpg",
     description: "Захоплива детективна історія в серці Парижа."
   },
@@ -120,6 +127,7 @@ export const booksData = [
     currentPage: 150,
     totalPages: 319,
     rating: 4.9,
+    isFavorite: true,
     cover: "https://upload.wikimedia.org/wikipedia/uk/6/6c/HPandPhStone_Ukr.jpg",
     description: "Історія про хлопчика, який вижив."
   },
@@ -135,6 +143,7 @@ export const booksData = [
     currentPage: 0,
     totalPages: 384,
     rating: 4.8,
+    isFavorite: false,
     cover: "https://static.yakaboo.ua/media/catalog/product/2/1/21_3_43.jpg",
     description: "Подорож Більбо Беггінса до Самотньої гори."
   },
@@ -150,6 +159,7 @@ export const booksData = [
     currentPage: 208,
     totalPages: 208,
     rating: 4.6,
+    isFavorite: false,
     cover: "https://upload.wikimedia.org/wikipedia/uk/b/b9/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D2%90%D0%B5%D1%82%D1%81%D0%B1%D1%96._%D0%9E%D0%B1%D0%BA%D0%BB%D0%B0%D0%B4%D0%B8%D0%BD%D0%BA%D0%B0_2016.jpg",
     description: "Історія про американську мрію та трагічне кохання."
   }

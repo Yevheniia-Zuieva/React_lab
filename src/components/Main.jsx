@@ -2,7 +2,7 @@ import React from 'react';
 import { BookCard } from './BookCard';
 import BookList from './BookList';
 
-const Main = ({ books }) => {
+const Main = ({ books, onStatusChange, onToggleFavorite }) => {
   return (
     <main className="main-content container">
       {/* Привітальна секція */}
@@ -14,7 +14,11 @@ const Main = ({ books }) => {
         </section>
       
       {/* Сітка книг */}
-      <BookList items={books} />
+      <BookList 
+        items={books} 
+        onStatusChange={onStatusChange} 
+        onToggleFavorite={onToggleFavorite}
+      />
     </main>
   );
 };
