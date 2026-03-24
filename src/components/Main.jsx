@@ -1,8 +1,8 @@
 import React from 'react';
 import { BookCard } from './BookCard';
-import { booksData } from '../data/booksData';
+import BookList from './BookList';
 
-const Main = () => {
+const Main = ({ books }) => {
   return (
     <main className="main-content container">
       {/* Привітальна секція */}
@@ -14,14 +14,7 @@ const Main = () => {
         </section>
       
       {/* Сітка книг */}
-      <div className="book-grid">
-        {booksData.map((book) => (
-          <BookCard 
-            key={book.id} 
-            book={book} 
-          />
-        ))}
-      </div>
+      <BookList items={books} />
     </main>
   );
 };
