@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookCard } from './BookCard';
 
-const BookList = ({ items, onStatusChange, onToggleFavorite }) => {
+const BookList = ({ items, onStatusChange, onToggleFavorite, onDelete }) => {
   return (
     <div className="book-grid">
       {items.map((book) => (
@@ -10,6 +10,7 @@ const BookList = ({ items, onStatusChange, onToggleFavorite }) => {
           book={book}
           onStatusChange={onStatusChange} 
           onToggleFavorite={onToggleFavorite}
+          onDelete={onDelete}
         />
       ))}
     </div>

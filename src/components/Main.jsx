@@ -2,7 +2,7 @@ import React from 'react';
 import BookList from './BookList';
 
 const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort, 
-  onFilterChange, onSortChange, onToggleRating, counts, onStatusChange, onToggleFavorite }) => {
+  onFilterChange, onSortChange, onToggleRating, counts, onStatusChange, onToggleFavorite, onDeleteBook }) => {
   
   // Функція для перекладу заголовків статусів
   const getStatusTitle = (key) => {
@@ -70,6 +70,7 @@ const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort,
                 items={libraryGroups[statusKey] || []} 
                 onStatusChange={onStatusChange} 
                 onToggleFavorite={onToggleFavorite} 
+                onDelete={onDeleteBook}
               />
             </div>
           ))
@@ -83,7 +84,7 @@ const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort,
               </div>
             ))
           ) : (
-            <BookList items={books} onStatusChange={onStatusChange} onToggleFavorite={onToggleFavorite} />
+            <BookList items={books} onStatusChange={onStatusChange} onToggleFavorite={onToggleFavorite} onDelete={onDeleteBook}/>
           )
         )}
       </section>

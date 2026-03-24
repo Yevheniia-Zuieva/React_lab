@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function Header({ setView, counts, onLibraryClick, currentSort }) {
+export function Header({ setView, counts, onLibraryClick, currentSort, onAddClick }) {
   return (
     <header className="app-header">
       <div className="header-content">
@@ -24,6 +24,8 @@ export function Header({ setView, counts, onLibraryClick, currentSort }) {
             Моя бібліотека
             <span className="total-badge">{counts.all}</span>
           </button>
+
+          <button onClick={onAddClick} className="add-btn">+ Додати книгу</button>
         </nav>
       </div>
     </header>

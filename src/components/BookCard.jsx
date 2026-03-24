@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function BookCard({ book, onStatusChange, onToggleFavorite }) {
+export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete  }) {
   const { 
     id,
     title, 
@@ -16,7 +16,8 @@ export function BookCard({ book, onStatusChange, onToggleFavorite }) {
     totalPages, 
     description, 
     note,
-    isFavorite
+    isFavorite,
+    isCustom
   } = book;
   
   const getActionText = () => {
@@ -27,6 +28,9 @@ export function BookCard({ book, onStatusChange, onToggleFavorite }) {
 
   return (
     <div className={`book-card card--${status}`}>
+      {/* Показуємо бейдж, якщо книга додана користувачем */}
+      {isCustom && <span className="custom-badge">Додана мною</span>}
+
       <div className="book-main-info">
         <img src={cover} alt={title} className="book-cover-img" />
 
@@ -69,6 +73,14 @@ export function BookCard({ book, onStatusChange, onToggleFavorite }) {
           </button>
         </div>
 
+      {/* Кнопка видалення тільки для книг користувача */}
+      {isCustom && (
+        <div className="delete-area">
+          <button className="btn-delete" onClick={() => onDelete(book)}>
+            🗑️ Видалити книгу
+          </button>
+        </div>
+      )}
 
       <p className="book-description">
         {description || "Опис книги відсутній."}

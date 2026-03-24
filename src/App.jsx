@@ -3,12 +3,15 @@ import { Header } from './components/Header';
 import Main from './components/Main'; 
 import { Footer } from './components/Footer';
 import { booksData as initialBooks } from './data/booksData';
+import AddBookForm from './components/AddBookForm';
 import './App.css';
 
 function App() {
   const [books, setBooks] = useState(initialBooks);
   const [filter, setFilter] = useState('all'); // 'all', 'reading', 'read', 'want-to-read', 'favorite'
   const [sortBy, setSortBy] = useState(null);  // 'genre', 'rating-desc', 'rating-asc'
+  const [showForm, setShowForm] = useState(false);
+  const [bookToDelete, setBookToDelete] = useState(null);
 
   // ФІЛЬТРАЦІЯ 
   let processedBooks = books.filter(book => {
@@ -99,7 +102,7 @@ function App() {
         return book;
       })
     );
-  };
+  }; 
 
   // Перемикання "Улюблені" (Like/Unlike)
   const handleToggleFavorite = (id) => {
@@ -110,6 +113,31 @@ function App() {
       );
   };
 
+  //Додавання книги через форму
+  const addBook = (newBookData) => {
+    const newBook = {
+      ...newBookData, 
+      id: Date.now(),
+      isCustom: true
+    };
+
+    setBooks(prev => [newBook, ...prev]); 
+    setShowForm(false);
+  };
+
+  // Функція, яка відкриває попередження
+  const confirmDelete = (book) => {
+    setBookToDelete(book);
+  };
+
+  // Функція, яка виконує саме видалення
+  const executeDelete = () => {
+    if (bookToDelete) {
+      setBooks(prev => prev.filter(b => b.id !== bookToDelete.id));
+      setBookToDelete(null); // Закриваємо вікно
+    }
+  };
+
   return (
     <div className="app-container">
       <Header 
@@ -117,7 +145,35 @@ function App() {
         currentSort={sortBy} 
         setView={() => { setSortBy(null); setFilter('all'); }} 
         onLibraryClick={() => { setSortBy('library'); setFilter('all'); }} 
+        onAddClick={() => setShowForm(true)}
       />
+
+      {showForm && (
+        <AddBookForm 
+          onAdd={addBook} 
+          onClose={() => setShowForm(false)} 
+        />
+      )}
+
+      {bookToDelete && (
+        <div className="modal-overlay">
+          <div className="confirm-modal">
+            <h3>Видалити книгу?</h3>
+            <p>Ви впевнені, що хочете видалити <strong>"{bookToDelete.title}"</strong>?</p>
+            <p className="warning-text">Цю дію неможливо буде скасувати.</p>
+            
+            <div className="confirm-buttons">
+              <button className="btn-cancel" onClick={() => setBookToDelete(null)}>
+                Скасувати
+              </button>
+              <button className="btn-confirm-delete" onClick={executeDelete}>
+                Так, видалити
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <Main 
         books={processedBooks}
         groupedBooks={groupedBooks}
@@ -130,6 +186,7 @@ function App() {
         onToggleRating={toggleRatingSort}
         onStatusChange={handleStatusChange} 
         onToggleFavorite={handleToggleFavorite}
+        onDeleteBook={confirmDelete}
       />
       <Footer />
     </div>
