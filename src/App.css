@@ -54,27 +54,59 @@ body {
   color: var(--primary); 
 }
 
+/* НАВІГАЦІЯ В ХЕДЕРІ */
 .nav-links { 
   display: flex; 
-  gap: 24px; 
-  list-style: none; 
+  gap: 12px; /* Трохи менший відступ для кнопок */
+  align-items: center;
+}
+
+/* Базовий стиль для обох кнопок */
+.nav-links button { 
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  border-radius: 10px;
   font-size: 0.9rem; 
-  font-weight: 500; 
-  margin: 0;
-  padding: 0;
-}
-
-.nav-links li { 
+  font-weight: 600; 
+  color: var(--text-muted);
   cursor: pointer; 
-  color: var(--text-muted); 
-  transition: 0.2s;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.nav-links li.active { 
-  color: var(--primary); 
-  background: #eff6ff; 
-  padding: 6px 12px; 
-  border-radius: 8px; 
+/* Ефект при наведенні */
+.nav-links button:hover { 
+  background: var(--muted);
+  color: var(--primary);
+}
+
+/* Стиль для кнопки бібліотеки з бейджем */
+.library-link {
+  position: relative;
+}
+
+.total-badge {
+  background: var(--primary);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+.library-link:hover .total-badge {
+  transform: scale(1.1);
+}
+
+/* Активний стан */
+.nav-links button.active {
+  background: #eff6ff;
+  color: var(--primary);
+  border-color: #dbeafe;
 }
 
 /* ГОЛОВНИЙ КОНТЕНТ ТА ЗАГОЛОВКИ (MAIN CONTENT) */
@@ -313,6 +345,60 @@ body {
   font-style: italic;
 }
 
+/*секція фільтрів та сортування*/
+.filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.filter-group, .sort-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn, .sort-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.filter-btn.active {
+  background: #2563eb;
+  color: white;
+}
+
+.sort-btn.active {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+  font-weight: bold;
+}
+
+.genre-title {
+  font-size: 1.25rem;
+  margin: 25px 0 15px;
+  padding-left: 10px;
+  border-left: 4px solid #2563eb;
+}
+
+.count {
+  background: rgba(0,0,0,0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 5px;
+}
+
 /* СЕКЦІЯ НОТАТОК (NOTES) */
 .notes-area {
   border-top: 1px solid var(--border);
@@ -356,3 +442,4 @@ body {
 
 .footer-logo { font-weight: 700; color: var(--text-main); }
 .footer-copy { font-size: 0.875rem; color: #9ca3af; }
+
