@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import Main from './components/Main'; 
 import { Footer } from './components/Footer';
@@ -7,11 +7,28 @@ import AddBookForm from './components/AddBookForm';
 import './App.css';
 
 function App() {
-  const [books, setBooks] = useState(initialBooks);
+  const [books, setBooks] = useState([]);
   const [filter, setFilter] = useState('all'); // 'all', 'reading', 'read', 'want-to-read', 'favorite'
   const [sortBy, setSortBy] = useState(null);  // 'genre', 'rating-desc', 'rating-asc'
   const [showForm, setShowForm] = useState(false);
   const [bookToDelete, setBookToDelete] = useState(null);
+
+  // ХУК ДЛЯ ЗАВАНТАЖЕННЯ
+  useEffect(() => {
+    const savedBooks = localStorage.getItem('book-tracker-data'); // Унікальний ключ — ВИМОГА №1
+    if (savedBooks) {
+      setBooks(JSON.parse(savedBooks));
+    } else {
+      setBooks(initialBooks);
+    }
+  }, []); 
+
+  // ХУК ДЛЯ ЗБЕРЕЖЕННЯ
+  useEffect(() => {
+    if (books.length > 0) {
+      localStorage.setItem('book-tracker-data', JSON.stringify(books));
+    }
+  }, [books]);
 
   // ФІЛЬТРАЦІЯ 
   let processedBooks = books.filter(book => {
