@@ -1,5 +1,6 @@
 import React from 'react';
 import BookList from './BookList';
+import GoogleBooksApi from './GoogleBooksApi';
 
 const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort, 
   onFilterChange, onSortChange, onToggleRating, counts, onStatusChange, onToggleFavorite, onDeleteBook }) => {
@@ -88,6 +89,12 @@ const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort,
           )
         )}
       </section>
+
+      <hr className="section-divider" style={{ margin: '60px 0', opacity: '0.2' }} />
+      <section className="external-api-section">
+         <GoogleBooksApi />
+      </section>
+      
     </main>
   );
 };

@@ -757,3 +757,149 @@ body {
   border-color: #94a3b8;
   color: #1e293b;
 }
+
+/* СТИЛІ ДЛЯ СЕКЦІЇ З API КНИГ */
+.api-books-section {
+  padding: 40px 0;
+  border-top: 2px dashed #dbeafe;
+}
+
+.api-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.api-book-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.api-book-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.api-book-card h4 {
+  font-size: 1rem;
+  color: #1e3a8a;
+  margin: 10px 0 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.api-book-author {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.api-link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.api-loading { text-align: center; padding: 50px; color: #3b82f6; }
+
+/* Контейнер для центрування */
+.api-error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+/* Картка помилки */
+.api-error-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.3s ease;
+}
+
+.api-error-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Іконка */
+.error-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  display: inline-block;
+  filter: drop-shadow(0 4px 6px rgba(234, 179, 8, 0.2));
+}
+
+/* Заголовок */
+.error-title {
+  color: #1e3a8a; /* Темно-синій */
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Текст помилки (технічний) */
+.error-message {
+  color: #64748b;
+  font-family: monospace;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+/* Підказка */
+.error-hint {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+}
+
+/* Кнопка */
+.btn-retry {
+  background: #3b82f6; /* Твій основний блакитний */
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-retry:hover {
+  background: #2563eb;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  transform: scale(1.02);
+}
+
+.btn-retry:active {
+  transform: scale(0.98);
+}
