@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete  }) {
   const { 
@@ -105,6 +106,10 @@ export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete  }) 
           </p>
         </div>
       )}
+
+      <div className="card-actions">
+        <Link to={`/book/${book.id}`} className="btn-more">Детальніше →</Link>
+      </div>
 
       <div className="notes-area">
         <div className="notes-header-static">

@@ -1,31 +1,40 @@
 import React from 'react';
+import { NavLink, Link } from 'react-router-dom';
 
 export function Header({ setView, counts, onLibraryClick, currentSort, onAddClick }) {
   return (
     <header className="app-header">
       <div className="header-content">
-        <div className="logo" onClick={() => setView('home')} style={{cursor: 'pointer'}}>
+        <Link to="/" className="logo" onClick={() => setView('home')} style={{cursor: 'pointer'}}>
           <span>BookTracker</span>
-        </div>
+        </Link>
+
         <nav className="nav-links">
           {/* Якщо currentSort дорівнює null — значить ми на головній */}
-          <button 
+          <NavLink 
+            to="/" 
+            end 
             onClick={() => setView('home')} 
             className={currentSort === null ? 'active' : ''}
           >
             Головна
-          </button>
+          </NavLink>
           
           {/* Якщо currentSort дорівнює 'library' — значить ми в бібліотеці */}
-          <button 
+          <NavLink 
+            to="/books" 
             onClick={onLibraryClick} 
             className={currentSort === 'library' ? 'active' : ''}
           >
             Моя бібліотека
             <span className="total-badge">{counts.all}</span>
-          </button>
+          </NavLink>
 
           <button onClick={onAddClick} className="add-btn">+ Додати книгу</button>
+        
+          <NavLink to="/about">
+            Про застосунок
+          </NavLink>
         </nav>
       </div>
     </header>

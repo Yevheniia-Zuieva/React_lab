@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Header } from './components/Header';
 import Main from './components/Main'; 
 import { Footer } from './components/Footer';
 import { booksData as initialBooks } from './data/booksData';
 import AddBookForm from './components/AddBookForm';
+import BookDetails from './pages/BookDetails'; 
+import About from './pages/About';           
+import NotFound from './pages/NotFound'
 import './App.css';
 
 function App() {
@@ -165,6 +169,49 @@ function App() {
         onAddClick={() => setShowForm(true)}
       />
 
+
+      <Routes>
+        <Route path="/" element={
+          <Main 
+            books={processedBooks}
+            groupedBooks={groupedBooks}
+            libraryGroups={libraryGroups}
+            currentFilter={filter}
+            currentSort={sortBy}
+            counts={counts}
+            onFilterChange={setFilter}
+            onSortChange={setSortBy}
+            onToggleRating={toggleRatingSort}
+            onStatusChange={handleStatusChange} 
+            onToggleFavorite={handleToggleFavorite}
+            onDeleteBook={confirmDelete}
+          />
+        } />
+
+        <Route path="/books" element={
+          <Main 
+            books={processedBooks}
+            groupedBooks={groupedBooks}
+            libraryGroups={libraryGroups}
+            currentFilter={filter}
+            currentSort={sortBy}
+            counts={counts}
+            onFilterChange={setFilter}
+            onSortChange={setSortBy}
+            onToggleRating={toggleRatingSort}
+            onStatusChange={handleStatusChange} 
+            onToggleFavorite={handleToggleFavorite}
+            onDeleteBook={confirmDelete}
+          /> 
+        } />
+
+        <Route path="/book/:id" element={<BookDetails books={books} />} />
+
+        <Route path="/about" element={<About />} />
+
+        <Route path="*" element={<NotFound />} />
+    </Routes>
+
       {showForm && (
         <AddBookForm 
           onAdd={addBook} 
@@ -190,21 +237,7 @@ function App() {
           </div>
         </div>
       )}
-
-      <Main 
-        books={processedBooks}
-        groupedBooks={groupedBooks}
-        libraryGroups={libraryGroups}
-        currentFilter={filter}
-        currentSort={sortBy}
-        counts={counts}
-        onFilterChange={setFilter}
-        onSortChange={setSortBy}
-        onToggleRating={toggleRatingSort}
-        onStatusChange={handleStatusChange} 
-        onToggleFavorite={handleToggleFavorite}
-        onDeleteBook={confirmDelete}
-      />
+      
       <Footer />
     </div>
   );

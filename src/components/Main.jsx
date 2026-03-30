@@ -90,11 +90,14 @@ const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort,
         )}
       </section>
 
-      <hr className="section-divider" style={{ margin: '60px 0', opacity: '0.2' }} />
-      <section className="external-api-section">
-         <GoogleBooksApi />
-      </section>
-      
+      {currentSort !== 'library' && (
+        <>
+          <hr className="section-divider" style={{ margin: '60px 0', opacity: '0.2' }} />
+          <section className="external-api-section">
+            <GoogleBooksApi />
+          </section>
+        </>
+      )}
     </main>
   );
 };
