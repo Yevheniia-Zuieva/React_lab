@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Header } from './components/Header';
 import Main from './components/Main'; 
 import { Footer } from './components/Footer';
@@ -8,6 +8,7 @@ import AddBookForm from './components/AddBookForm';
 import BookDetails from './pages/BookDetails'; 
 import About from './pages/About';           
 import NotFound from './pages/NotFound'
+import Layout from './components/Layout';
 import './App.css';
 
 function App() {
@@ -159,19 +160,21 @@ function App() {
     }
   };
 
+  const headerProps = {
+    counts,
+    currentSort: sortBy,
+    setView: () => { setSortBy(null); setFilter('all'); },
+    onLibraryClick: () => { setSortBy('library'); setFilter('all'); },
+    onAddClick: () => setShowForm(true)
+  };
+
   return (
     <div className="app-container">
-      <Header 
-        counts={counts} 
-        currentSort={sortBy} 
-        setView={() => { setSortBy(null); setFilter('all'); }} 
-        onLibraryClick={() => { setSortBy('library'); setFilter('all'); }} 
-        onAddClick={() => setShowForm(true)}
-      />
-
 
       <Routes>
-        <Route path="/" element={
+        <Route path="/" element={<Layout headerProps={headerProps} />}>
+        
+        <Route index element={
           <Main 
             books={processedBooks}
             groupedBooks={groupedBooks}
@@ -188,7 +191,7 @@ function App() {
           />
         } />
 
-        <Route path="/books" element={
+        <Route path="books" element={
           <Main 
             books={processedBooks}
             groupedBooks={groupedBooks}
@@ -205,11 +208,14 @@ function App() {
           /> 
         } />
 
-        <Route path="/book/:id" element={<BookDetails books={books} />} />
+        <Route path="book/:id" element={<BookDetails books={books} />} />
 
-        <Route path="/about" element={<About />} />
+        <Route path="about" element={<About />} />
+
+        <Route path="library" element={<Navigate to="/books" replace />} />
 
         <Route path="*" element={<NotFound />} />
+        </Route>
     </Routes>
 
       {showForm && (
@@ -237,8 +243,6 @@ function App() {
           </div>
         </div>
       )}
-      
-      <Footer />
     </div>
   );
 }

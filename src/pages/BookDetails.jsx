@@ -1,15 +1,18 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 
 const BookDetails = ({ books }) => {
   const { id } = useParams();
+
+  const navigate = useNavigate();
+
   const book = books.find(b => b.id.toString() === id);
 
   if (!book) return <div className="container">Книгу не знайдено</div>;
 
   return (
     <main className="main-content container">
-      <Link to="/" className="btn-action-link" style={{marginBottom: '20px'}}>← Назад до списку</Link>
+      <button onClick={() => navigate(-1)} className="btn-action-link" style={{marginBottom: '20px'}}>← Назад до списку</button>
       
       <div className="book-details-page">
         <div className="details-left">

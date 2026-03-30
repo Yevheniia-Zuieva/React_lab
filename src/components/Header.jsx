@@ -15,7 +15,7 @@ export function Header({ setView, counts, onLibraryClick, currentSort, onAddClic
             to="/" 
             end 
             onClick={() => setView('home')} 
-            className={currentSort === null ? 'active' : ''}
+            className={({ isActive }) => (isActive ? 'active' : '')}
           >
             Головна
           </NavLink>
