@@ -1,9 +1,12 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 
 export function Header({ setView, counts, onLibraryClick, currentSort, onAddClick }) {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <header className="app-header">
+    <header className={`app-header ${theme}`}>
       <div className="header-content">
         <Link to="/" className="logo" onClick={() => setView('home')} style={{cursor: 'pointer'}}>
           <span>BookTracker</span>
@@ -35,7 +38,15 @@ export function Header({ setView, counts, onLibraryClick, currentSort, onAddClic
           <NavLink to="/about">
             Про застосунок
           </NavLink>
+
+          <div className="header-actions">
+          <button onClick={toggleTheme} className="theme-toggle-btn">
+            {theme === 'light' ? '🌙 Нічна тема' : '☀️ Світла тема'}
+          </button>
+        </div>
+
         </nav>
+
       </div>
     </header>
   );

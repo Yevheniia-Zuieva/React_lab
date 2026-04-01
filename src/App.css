@@ -784,6 +784,15 @@ body {
 }
 
 /* СТИЛІ ДЛЯ СЕКЦІЇ З API КНИГ */
+/* Заголовок секції */
+.api-title {
+  color: var(--text-main);
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--primary);
+  padding-left: 15px;
+}
+
 .api-books-section {
   padding: 40px 0;
   border-top: 2px dashed #dbeafe;
@@ -797,7 +806,7 @@ body {
 }
 
 .api-book-card {
-  background: white;
+  background: var(--bg-white);
   border-radius: 15px;
   padding: 15px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -813,11 +822,12 @@ body {
   object-fit: contain;
   border-radius: 8px;
   margin-bottom: 12px;
+  background: var(--bg-page);
 }
 
 .api-book-card h4 {
   font-size: 1rem;
-  color: #1e3a8a;
+  color: var(--text-main);
   margin: 10px 0 5px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -838,7 +848,28 @@ body {
   font-size: 0.9rem;
 }
 
-.api-loading { text-align: center; padding: 50px; color: #3b82f6; }
+.api-loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--primary);
+  background: var(--bg-page);
+  border-radius: 20px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--muted);
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 
 /* Контейнер для центрування */
 .api-error-container {
@@ -851,14 +882,15 @@ body {
 
 /* Картка помилки */
 .api-error-card {
-  background: #ffffff;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  color: var(--text-main);
   border-radius: 24px;
   padding: 40px;
   max-width: 450px;
   width: 100%;
   text-align: center;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-  border: 1px solid #f1f5f9;
   transition: transform 0.3s ease;
 }
 
@@ -884,9 +916,9 @@ body {
 
 /* Текст помилки (технічний) */
 .error-message {
-  color: #64748b;
+  color: var(--text-muted);
   font-family: monospace;
-  background: #f8fafc;
+  background: var(--bg-page);
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -955,11 +987,13 @@ body {
 .book-details-page {
   display: flex;
   gap: 40px;
-  background: white;
+  background: var(--bg-white); 
+  color: var(--text-main);
   padding: 40px;
   border-radius: 20px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.05);
   margin-top: 20px;
+  border: 1px solid var(--border);
 }
 
 .details-left {
@@ -977,6 +1011,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.description-section h3 {
+  color: var(--primary); 
+}
+
+.meta-info strong {
+  color: var(--text-main);
 }
 
 /* СТИЛІ ДЛЯ СТОРІНКИ "ПРО САЙТ" */
@@ -1101,4 +1143,62 @@ body {
 .no-underline {
   text-decoration: none;
   display: inline-block;
+}
+
+/* Базові змінні для світлої теми */
+body.light {
+  --bg-page: #f8fafc;
+  --bg-white: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  
+  /* Кольори статусів для світлої теми */
+  --status-reading-bg: #eab308;
+  --status-reading-text: #854d0e;
+  --status-read-bg: #22c55e;
+  --status-read-text: #166534;
+  --status-want-bg: #94a3b8;
+  --status-want-text: #475569;
+}
+
+/* Змінні для темної теми */
+body.dark {
+  --bg-page: #0f172a;
+  --bg-white: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --muted: #1e293b;
+
+  /* Адаптовані кольори статусів для темної теми (яскравіші та контрастніші) */
+  --status-reading-bg: #facc15; 
+  --status-reading-text: #fef08a; 
+  --status-read-bg: #4ade80;    
+  --status-read-text: #dcfce7;
+  --status-want-bg: #94a3b8;
+  --status-want-text: #cbd5e1;
+}
+
+/* Кольори для крапки індикатора*/
+.card--reading .status-dot { background-color: var(--status-reading-bg); }
+.card--read .status-dot { background-color: var(--status-read-bg); }
+.card--want-to-read .status-dot { background-color: var(--status-want-bg); }
+
+/* Колір самого тексту статусу */
+.card--reading .status-text { color: var(--status-reading-text); }
+.card--read .status-text { color: var(--status-read-text); }
+.card--want-to-read .status-text { color: var(--status-want-text); }
+
+/* Колір тексту в нотатках та описі */
+.book-description {
+  color: var(--text-main);
+  opacity: 0.9;
+}
+
+.note-box {
+  background: var(--bg-page);
+  color: var(--text-main);
+  border-left-color: var(--primary);
 }

@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { Header } from './components/Header';
 import Main from './components/Main'; 
-import { Footer } from './components/Footer';
 import { booksData as initialBooks } from './data/booksData';
 import AddBookForm from './components/AddBookForm';
 import BookDetails from './pages/BookDetails'; 
 import About from './pages/About';           
 import NotFound from './pages/NotFound'
 import Layout from './components/Layout';
+import { ThemeProvider } from './context/ThemeContext';
 import './App.css';
 
 function App() {
@@ -169,6 +168,7 @@ function App() {
   };
 
   return (
+    <ThemeProvider>
     <div className="app-container">
 
       <Routes>
@@ -244,6 +244,7 @@ function App() {
         </div>
       )}
     </div>
+    </ThemeProvider>
   );
 }
 
