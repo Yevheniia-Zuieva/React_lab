@@ -1,24 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Card, Button } from './ui';
 
-export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete  }) {
+export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete }) {
   const { 
-    id,
-    title, 
-    author, 
-    cover, 
-    genre, 
-    year, 
-    rating, 
-    status, 
-    statusLabel, 
-    progress, 
-    currentPage, 
-    totalPages, 
-    description, 
-    note,
-    isFavorite,
-    isCustom
+    id, title, author, cover, genre, year, rating, 
+    status, statusLabel, progress, currentPage, 
+    totalPages, description, note, isFavorite, isCustom 
   } = book;
   
   const getActionText = () => {
@@ -28,97 +16,88 @@ export function BookCard({ book, onStatusChange, onToggleFavorite, onDelete  }) 
   };
 
   return (
-    <div className={`book-card card--${status}`}>
-      {/* Показуємо бейдж, якщо книга додана користувачем */}
-      {isCustom && <span className="custom-badge">Додана мною</span>}
+    <Card hoverable className={`card--${status}`}>
+      {isCustom && <span className="custom-badge">ДОДАНА МНОЮ</span>}
 
-      <div className="book-main-info">
-        <img src={cover} alt={title} className="book-cover-img" />
+      <Card.Body>
+        <div className="book-main-info-row">
+          
+          <div className="book-cover-side">
+            <img src={cover} alt={title} className="book-cover-img-small" />
+          </div>
 
-        <div className="book-text-details">
-          <div className="book-header-info">
-            <h3 className="title-text">{title}</h3>
-            <p className="author-text">{author}, {year} р.</p>
-            <span className="genre-badge">{genre}</span>
-            
-            <div className="book-rating-inline">
-              <div className="rating-wrapper">
-                <span className="star-symbol">★</span>
-                <span className="rating-value">{rating}</span>
+          <div className="book-details-side">
+            <h3 className="book-card-title">
+              {title}
+            </h3>
+            <p className="book-card-author">
+              {author}, {year} р.
+            </p>
+            <span className="book-card-genre">
+              {genre}
+            </span>
+
+            <div className="rating-fav-row">
+              <div className="rating-wrapper" style={{ fontSize: '0.9rem' }}>
+                <span style={{ color: '#facc15' }}>★</span> {rating}
               </div>
-
-              {/* Для улюблених */}
-              <button 
-                className={`btn-favorite-inline ${isFavorite ? 'active' : ''}`}
-                onClick={() => onToggleFavorite(id)}
-                aria-label={isFavorite ? 'Прибрати з улюблених' : 'Додати до улюблених'}
-              >
-                {isFavorite ? '❤️' : '♡'} 
+              <button className="btn-favorite-icon" onClick={() => onToggleFavorite(id)}>
+                {isFavorite ? '❤️' : '♡'}
               </button>
             </div>
           </div>
         </div>
-      </div>
-          
-      <div className="status-action-row">
-         <div className="current-status">
-            <span className="status-dot"></span>
-            <span className="status-text">{statusLabel}</span>
+
+        <div className="status-row">
+          <div className="status-info">
+            <span className={`status-dot dot--${status}`}></span>
+            <span style={{ fontSize: 'var(--font-size-sm)' }}>{statusLabel}</span>
           </div>
-            
-          <button 
-            className="btn-action-link" 
-            onClick={() => onStatusChange(id)}
-          >
+          <button className="btn-status-toggle" onClick={() => onStatusChange(id)}>
             {getActionText()} →
           </button>
         </div>
 
-      {/* Кнопка видалення тільки для книг користувача */}
-      {isCustom && (
-        <div className="delete-area">
-          <button className="btn-delete" onClick={() => onDelete(book)}>
-            🗑️ Видалити книгу
-          </button>
-        </div>
-      )}
-
-      <p className="book-description">
-        {description || "Опис книги відсутній."}
-      </p>
-
-      {/* Прогрес показуємо для тих, хто читає або вже прочитав */}
-      {(status === 'reading' || status === 'read') && (
-        <div className="reading-progress">
-          <div className="progress-labels">
-            <span>Прогрес</span>
-            <span>{progress}%</span>
+        {isCustom && (
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <button className="btn-delete-book" onClick={() => onDelete(book)}>
+              🗑️ Видалити книгу
+            </button>
           </div>
-          <div className="progress-track">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-          {/* Додамо інформацію про сторінки*/}
-          <p className="pages-info">
-            {currentPage} з {totalPages} стор.
-          </p>
-        </div>
-      )}
+        )}
 
-      <div className="card-actions">
-        <Link to={`/book/${book.id}`} className="btn-more">Детальніше →</Link>
+        <p className="book-card-description">
+          {description || "Опис книги відсутній."}
+        </p>
+
+        {(status === 'reading' || status === 'read') && (
+          <div className="progress-container">
+            <div className="progress-header">
+              <span>Прогрес</span>
+              <span>{progress}%</span>
+            </div>
+            <div className="progress-bar-bg">
+              <div className="progress-bar-fill" style={{ width: `${progress}%` }}></div>
+            </div>
+            <p className="progress-footer">{currentPage} з {totalPages} стор.</p>
+          </div>
+        )}
+      </Card.Body>
+
+      <div className="card-footer-container">
+        <Link to={`/book/${id}`} className="full-width-link">
+          <Button variant="secondary" size="sm" className="w-100">
+            Детальніше →
+          </Button>
+        </Link>
       </div>
 
-      <div className="notes-area">
-        <div className="notes-header-static">
-          <span className="notes-label">Моя нотатка:</span>
-        </div>
-        <div className="note-box">
+      <div className="notes-section">
+        <span className="notes-title">Моя нотатка:</span>
+        <div className="note-content-box">
           {note || "Нотатки ще не додані."}
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

@@ -13,7 +13,7 @@ export const ThemeProvider = ({ children }) => {
   // Зберігаємо вибір користувача та додаємо клас до body для глобальних стилів
   useEffect(() => {
     localStorage.setItem('app-theme', theme);
-    document.body.className = theme;
+    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {

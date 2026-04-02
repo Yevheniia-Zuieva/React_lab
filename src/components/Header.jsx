@@ -1,19 +1,21 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { Button } from './ui';
 
 export function Header({ setView, counts, onLibraryClick, currentSort, onAddClick }) {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className={`app-header ${theme}`}>
+    <header className="app-header">
       <div className="header-content">
         <Link to="/" className="logo" onClick={() => setView('home')} style={{cursor: 'pointer'}}>
-          <span>BookTracker</span>
+          <span style={{ color: 'var(--color-primary)', fontWeight: 'var(--font-weight-bold)' }}>
+            BookTracker
+          </span>
         </Link>
 
         <nav className="nav-links">
-          {/* Якщо currentSort дорівнює null — значить ми на головній */}
           <NavLink 
             to="/" 
             end 
@@ -23,30 +25,31 @@ export function Header({ setView, counts, onLibraryClick, currentSort, onAddClic
             Головна
           </NavLink>
           
-          {/* Якщо currentSort дорівнює 'library' — значить ми в бібліотеці */}
           <NavLink 
             to="/books" 
             onClick={onLibraryClick} 
             className={currentSort === 'library' ? 'active' : ''}
           >
             Моя бібліотека
-            <span className="total-badge">{counts.all}</span>
+            <span className="total-badge" style={{ backgroundColor: 'var(--color-primary-light)' }}>
+              {counts.all}
+            </span>
           </NavLink>
 
-          <button onClick={onAddClick} className="add-btn">+ Додати книгу</button>
+          <Button variant="primary" size="sm" onClick={onAddClick}>
+            + Додати книгу
+          </Button>
         
           <NavLink to="/about">
             Про застосунок
           </NavLink>
 
           <div className="header-actions">
-          <button onClick={toggleTheme} className="theme-toggle-btn">
-            {theme === 'light' ? '🌙 Нічна тема' : '☀️ Світла тема'}
-          </button>
-        </div>
-
+            <Button variant="secondary" size="sm" onClick={toggleTheme}>
+              {theme === 'light' ? '🌙 Нічна тема' : '☀️ Світла тема'}
+            </Button>
+          </div>
         </nav>
-
       </div>
     </header>
   );

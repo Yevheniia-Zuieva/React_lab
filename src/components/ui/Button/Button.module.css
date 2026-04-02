@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease, color var(--transition), box-shadow var(--transition);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+.primary:hover:not(:disabled) { background-color: var(--color-primary-hover); }
+
+.secondary {
+background-color: transparent;
+  border: 1.5px solid var(--color-primary); /* Трішки товстіша рамка як була */
+  color: var(--color-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-primary); /* ПОВЕРТАЄМО: при наведенні стає синьою */
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.danger {
+  background-color: var(--color-danger);
+  color: var(--color-text-on-primary);
+}
+.danger:hover:not(:disabled) { background-color: var(--color-danger-hover); }
+
+.sm { padding: var(--space-1) var(--space-3); font-size: var(--font-size-sm); }
+.lg { padding: var(--space-3) var(--space-6); font-size: var(--font-size-lg); }

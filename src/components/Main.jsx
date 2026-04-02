@@ -1,6 +1,7 @@
 import React from 'react';
 import BookList from './BookList';
 import GoogleBooksApi from './GoogleBooksApi';
+import { Button } from './ui';
 
 const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort, 
   onFilterChange, onSortChange, onToggleRating, counts, onStatusChange, onToggleFavorite, onDeleteBook }) => {
@@ -31,30 +32,58 @@ const Main = ({ books, libraryGroups, groupedBooks, currentFilter, currentSort,
       {currentSort !== 'library' && (
         <div className="filter-panel">
           <div className="filter-group">
-            <button className={`filter-btn ${currentFilter === 'all' ? 'active' : ''}`} onClick={() => onFilterChange('all')}>
+            <Button 
+              variant={currentFilter === 'all' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onFilterChange('all')}
+            >
               Всі книги <span className="count">{counts.all}</span>
-            </button>
-            <button className={`filter-btn ${currentFilter === 'reading' ? 'active' : ''}`} onClick={() => onFilterChange('reading')}>
+            </Button>
+            <Button 
+              variant={currentFilter === 'reading' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onFilterChange('reading')}
+            >
               Читаю <span className="count">{counts.reading}</span>
-            </button>
-            <button className={`filter-btn ${currentFilter === 'read' ? 'active' : ''}`} onClick={() => onFilterChange('read')}>
+            </Button>
+            <Button 
+              variant={currentFilter === 'read' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onFilterChange('read')}
+            >
               Прочитано <span className="count">{counts.read}</span>
-            </button>
-            <button className={`filter-btn ${currentFilter === 'want-to-read' ? 'active' : ''}`} onClick={() => onFilterChange('want-to-read')}>
+            </Button>
+            <Button 
+              variant={currentFilter === 'want-to-read' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onFilterChange('want-to-read')}
+            >
               Хочу прочитати <span className="count">{counts.want}</span>
-            </button>
-            <button className={`filter-btn ${currentFilter === 'favorite' ? 'active' : ''}`} onClick={() => onFilterChange('favorite')}>
+            </Button>
+            <Button 
+              variant={currentFilter === 'favorite' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onFilterChange('favorite')}
+            >
               Улюблені <span className="count">{counts.fav}</span>
-            </button>
+            </Button>
           </div>
 
           <div className="sort-group">
-            <button className={`sort-btn ${currentSort === 'genre' ? 'active' : ''}`} onClick={() => onSortChange('genre')}>
+            <Button 
+              variant={currentSort === 'genre' ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={() => onSortChange('genre')}
+            >
               За жанром
-            </button>
-            <button className={`sort-btn ${currentSort?.includes('rating') ? 'active' : ''}`} onClick={onToggleRating}>
+            </Button>
+            <Button 
+              variant={currentSort?.includes('rating') ? 'primary' : 'secondary'} 
+              size="sm" 
+              onClick={onToggleRating}
+            >
               За рейтингом {currentSort === 'rating-asc' ? '↑' : '↓'}
-            </button>
+            </Button>
           </div>
         </div>
       )}
